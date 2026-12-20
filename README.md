@@ -1,7 +1,6 @@
 <div align="center">
 
-# Future Policy Approximation
-### for Offline Reinforcement Learning in LLM Reasoning
+<h1>Future Policy Approximation<br><sub>for Offline Reinforcement Learning in LLM Reasoning</sub></h1>
 
 Minjae Oh, Yunho Choi, Dongmin Choi, Yohan Jo<br>
 TMLR 2026
