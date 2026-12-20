@@ -49,8 +49,8 @@ python HALOs/data/binarize_pairwise.py <pairwise_feedback.json> <binary_feedback
 
 `off_rl` and `fpa` accept both the pairwise and the binary file.
 
-Evaluation sets are read from `HALOs/eval_data/<name>_test.json` (not included): a JSON list of
-entries with a `question` and an `answer` field.
+Evaluation sets are not included. Each is a JSON list of entries with a `question` and an
+`answer` field, placed in `HALOs/eval_data/` (see [Evaluation](#evaluation)).
 
 ## Training
 
@@ -117,6 +117,32 @@ and an effective batch size of 64.
 cd contextualai-fpa
 GPU_DEVICES=0 bash scripts/eval.sh outputs/ckpt/<exp_name>/FINAL 8 "gsm8k math500"   # <checkpoint> <samples per prompt> <datasets>
 ```
+
+`eval.sh` calls `HALOs/eval.py`, which samples with vLLM (`train/sample.py`) and grades with
+`HALOs/score.py`. The final `\boxed{}` answer is extracted and compared with the reference by the
+math parsing code in `HALOs/train/math_parsingutil.py` (`extract_answer`, `check_equivalence`).
+Scores are written next to the samples as Pass@k and majority-vote accuracy.
+
+Available math benchmarks (`--datasets <key> ...`, or `all`):
+
+| Benchmark | Key |
+| --- | --- |
+| GSM8K | `gsm8k` |
+| MATH, MATH500 | `math`, `math500` |
+| MATH-P (MATH-Perturb) | `mathphard`, `mathpeasy` |
+| GaoKao 2023 En | `gaokao2023en` |
+| OlympiadBench | `olympiadbench` |
+| AMC | `amc23`, `amc24` |
+| AIME | `aime2024`, `aime2025`, `aime2026` |
+| CollegeMath | `collegemath` |
+| Omni-MATH | `omni` |
+
+Each key reads `HALOs/eval_data/<name>_test.json`; the file names are listed in `DATASET_REGISTRY`
+in `HALOs/eval.py`.
+
+Code generation: `scripts/run_code_benchmarks.sh <model-path> <output-dir>` runs HumanEval+ and
+MBPP+ (EvalPlus) and LiveCodeBench (release v6) after `scripts/setup_code_eval_tools.sh`;
+`scripts/run_code_eval_base.sh` and `scripts/run_code_eval_trained.sh` evaluate on TACO.
 
 ## Results
 

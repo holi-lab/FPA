@@ -33,7 +33,7 @@ DATASET_REGISTRY = {
     "amc24": {"file": "amc24_test.json", "mcq": False},
     "collegemath": {"file": "collegemath_test.json", "mcq": False},
     "gaokao2023en": {"file": "gaokao2023en_test.json", "mcq": False},
-    "mathphard": {"file": "MATH-p_hard_test.json", "mcq": False},
+    "mathphard": {"file": "MATH-P_hard_test.json", "mcq": False},
     "mathpeasy": {"file": "MATH-P_easy_test.json", "mcq": False},
     "olympiadbench": {"file": "olympiadbench_test.json", "mcq": False},
     "omni": {"file": "omni_test.json", "mcq": False},
