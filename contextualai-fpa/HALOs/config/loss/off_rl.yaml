@@ -1,0 +1,5 @@
+trainer: OffRLTrainer
+
+dataloader: AutoPreferenceDataLoader
+
+negative_scale: 1.0

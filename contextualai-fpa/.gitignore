@@ -1,0 +1,47 @@
+# Ignore all dotfiles
+.*
+# But keep .gitignore itself
+!.gitignore
+
+# Common Python/ML ignores
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+ENV/
+.cft/
+
+# Model files and checkpoints
+*.bin
+*.safetensors
+*.ckpt
+checkpoints/
+HALOs/outputs/
+outputs/
+wandb/
+
+# Data files
+*.csv
+*.json
+HALOs/data/*
+!HALOs/data/*.py
+HALOs/eval_data/
+external/LiveCodeBench/
+debugging.log
+
+# IDE
+.vscode/
+
+# Environment variables
+.env
+
+# Run artifacts
+.code-eval-env/
+.pip-cache/
+logs/

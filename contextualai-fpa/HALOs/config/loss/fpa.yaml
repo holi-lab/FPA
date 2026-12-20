@@ -1,0 +1,9 @@
+trainer: FPATrainer
+
+dataloader: AutoPreferenceDataLoader
+
+fpa_lambda: 1.0
+extrapolation: logit
+extrapolate_correct: true
+extrapolate_incorrect: true
+negative_scale: 1.0

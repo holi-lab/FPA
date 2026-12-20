@@ -1,0 +1,6 @@
+beta: 0.1
+lam: 50
+
+trainer: DPOPTrainer
+
+dataloader: PairedPreferenceDataLoader

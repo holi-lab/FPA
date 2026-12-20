@@ -1,0 +1,43 @@
+[project]
+name = "fpa"
+version = "0.1.0"
+description = "Future Policy Approximation (FPA) training and evaluation code, built on HALOs"
+requires-python = ">=3.12"
+dependencies = [
+    "packaging",
+    "ninja",
+    "transformers==4.57.3",
+    "peft==0.12.0",
+    "datasets==2.20.0",
+    "accelerate==0.33.0",
+    "vllm==0.10.2",
+    "immutabledict",
+    "langdetect",
+    "wandb",
+    "omegaconf",
+    "openai",
+    "hydra-core==1.3.2",
+    "torch==2.8.0",
+]
+
+[project.optional-dependencies]
+flash-attn = [
+    "flash-attn==2.8.3",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["HALOs"]
+
+[tool.setuptools.package-dir]
+HALOs = "HALOs"
+
+[tool.uv]
+package = false
+python-preference = "system"
+
+[tool.uv.extra-build-dependencies]
+flash-attn = ["torch"]

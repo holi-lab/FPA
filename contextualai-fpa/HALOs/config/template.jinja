@@ -1,0 +1,13 @@
+{% set msgs = messages %}
+
+{# ── 2. enforce user / model alternation ───────────────────────────── #}
+{% for m in msgs %}
+<start_of_turn>{{ m['role'] }}
+{{ m['content'] | trim }}
+<end_of_turn>
+{% endfor %}
+
+{# ── 3 generation prompt for the model ───────────────────────────────── #}
+{% if add_generation_prompt %}
+<start_of_turn>assistant
+{% endif %}
