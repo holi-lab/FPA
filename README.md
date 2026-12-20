@@ -48,8 +48,7 @@ python HALOs/data/binarize_pairwise.py <pairwise_feedback.json> <binary_feedback
 
 `off_rl` and `fpa` accept both the pairwise and the binary file.
 
-Evaluation sets are not included. Each is a JSON list of entries with a `question` and an
-`answer` field, placed in `HALOs/eval_data/` (see [Evaluation](#evaluation)).
+Evaluation sets are placed in `HALOs/eval_data/` (see [Evaluation](#evaluation)).
 
 ## Training
 
