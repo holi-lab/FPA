@@ -59,7 +59,7 @@ LOSSLAMBDA="${3:-1}"          # $3: FPA extrapolation strength (loss.fpa_lambda)
 GPU_DEVICES="${GPU_DEVICES:-0}"  # Comma-separated GPU IDs (override via env)
 
 # Dataset configuration
-DATASETS="[data/Qwen_MATH_train_pairwise_binarized.json]"
+DATASETS="${DATASETS:-[data/hendrycks_MATH_train_samples_pairwise_feedback.json]}"   # relative to HALOs/
 CACHE_DIR="../outputs/ckpt"
 
 # Evaluation configuration

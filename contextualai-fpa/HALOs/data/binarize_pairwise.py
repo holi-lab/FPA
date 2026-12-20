@@ -36,8 +36,11 @@ def main():
     random.seed(42)
     
     # Paths
-    input_path = Path('Qwen_MATH_train_pairwise_feedback.json')
-    output_path = Path('Qwen_MATH_train_pairwise_binarized.json')
+    import sys
+    if len(sys.argv) != 3:
+        sys.exit('usage: binarize_pairwise.py <pairwise_feedback.json> <output.json>')
+    input_path = Path(sys.argv[1])
+    output_path = Path(sys.argv[2])
     
     print(f"Loading data from {input_path}...")
     with open(input_path) as f:

@@ -29,17 +29,29 @@ Scripts use `contextualai-fpa/.venv` when it exists.
 
 ## Data
 
-Training data is a JSON file of feedback on model samples, either binary
-(one labelled response per entry) or pairwise (a preferred and a rejected response).
-`off_rl` and `fpa` accept both.
+Training data is feedback on the model's own samples. The questions are the MATH training set,
+downloaded from the Hugging Face Hub; no data file is needed to start.
 
 ```bash
 cd contextualai-fpa
-bash scripts/sample.sh <model> <num_samples>       # sample solutions on the training set
-python HALOs/score.py <samples.json> --pairwise     # score the samples and write the feedback file
+
+# 1. sample 8 solutions per training question with vLLM
+GPU_DEVICES=0 bash scripts/sample.sh Qwen/Qwen2.5-Math-7B 8
+#    -> outputs/solved/<model>/train_samples/hendrycks_MATH_train_samples.json
+
+# 2. grade the samples and build correct/incorrect pairs
+python HALOs/score.py outputs/solved/<model>/train_samples/hendrycks_MATH_train_samples.json \
+  --pairwise --output_dir HALOs/data
+#    -> HALOs/data/hendrycks_MATH_train_samples_pairwise_feedback.json
+
+# 3. (optional) turn the pairs into binary feedback
+python HALOs/data/binarize_pairwise.py <pairwise_feedback.json> <binary_feedback.json>
 ```
 
-Math evaluation sets are read from `HALOs/eval_data/<name>_test.json` (not included).
+`off_rl` and `fpa` accept both the pairwise and the binary file.
+
+Evaluation sets are read from `HALOs/eval_data/<name>_test.json` (not included): a JSON list of
+entries with a `question` and an `answer` field.
 
 ## Training
 
@@ -48,7 +60,7 @@ cd contextualai-fpa
 GPU_DEVICES=0,1 bash scripts/train.sh fpa 5e-6 1     # <loss> <lr> <fpa_lambda>
 ```
 
-Model, dataset and batch settings are variables at the top of `scripts/train.sh`.
+Model and batch settings are variables at the top of `scripts/train.sh`; set `DATASETS=[<path>]` to use another feedback file.
 The effective batch size is `model.batch_size × model.gradient_accumulation_steps` (64 by default in the script).
 The equivalent direct command:
 
