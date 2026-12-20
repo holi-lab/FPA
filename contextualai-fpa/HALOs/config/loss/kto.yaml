@@ -1,7 +1,7 @@
 # Kahneman-Tversky Optimization
 
 # the temperature parameter for KTO; lower values mean we care less about the reference model
-beta: 0.01
+beta: 0.05
 
 trainer: KTOTrainer
 

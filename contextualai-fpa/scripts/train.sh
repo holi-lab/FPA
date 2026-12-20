@@ -47,10 +47,10 @@ BETA=0.1
 USE_PEFT=false
 
 # Training configuration
-BATCH_SIZE=8                  # per optimizer micro-step, summed over GPUs
-GRAD_ACCUM_STEPS=4            # effective batch size = BATCH_SIZE * GRAD_ACCUM_STEPS = 32
+BATCH_SIZE=16                 # per optimizer micro-step, summed over GPUs
+GRAD_ACCUM_STEPS=4            # effective batch size = BATCH_SIZE * GRAD_ACCUM_STEPS = 64
 EVAL_BATCH_SIZE=32
-N_EPOCHS=2
+N_EPOCHS=3
 EVAL_EVERY=10000
 ENABLE_INTERMEDIATE_CHECKPOINTS=true
 LOSSLAMBDA="${3:-1}"          # $3: FPA extrapolation strength (loss.fpa_lambda)

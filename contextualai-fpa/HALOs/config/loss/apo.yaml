@@ -1,0 +1,5 @@
+trainer: APOTrainer
+
+dataloader: UnpairedPreferenceDataLoader
+
+beta: 0.001

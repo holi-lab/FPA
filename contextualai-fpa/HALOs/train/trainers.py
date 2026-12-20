@@ -1056,6 +1056,73 @@ def _gather_unpaired_metric_by_status(
     return all_values[all_statuses == 1], all_values[all_statuses == 0]
 
 
+class APOTrainer(UnpairedPreferenceTrainer):
+    use_reference_model = True
+
+    def loss(
+        self,
+        batch: Dict,
+        policy_chosen_logps: torch.FloatTensor,
+        policy_rejected_logps: torch.FloatTensor,
+        reference_chosen_logps: Optional[torch.FloatTensor] = None,
+        reference_rejected_logps: Optional[torch.FloatTensor] = None,
+        *args,
+    ) -> Tuple[torch.FloatTensor, torch.FloatTensor, torch.FloatTensor]:
+        device = self.accelerator.device
+        dtype = self.policy_dtype
+        beta = float(getattr(self.config.loss, "beta", 1e-3))
+
+        status = batch["status"]
+        chosen_idx = [i for i, s in enumerate(status) if s == "chosen"]
+        rejected_idx = [i for i, s in enumerate(status) if s == "rejected"]
+
+        label_mask = (batch["target_labels"][:, 1:] != -100).to(device=device, dtype=dtype)
+
+        def _mask_for(idxs):
+            if len(idxs) == 0:
+                return torch.empty((0, label_mask.shape[1]), device=device, dtype=dtype)
+            return label_mask[idxs]
+
+        chosen_mask = _mask_for(chosen_idx)
+        rejected_mask = _mask_for(rejected_idx)
+
+        if reference_chosen_logps is None:
+            reference_chosen_logps = torch.zeros_like(policy_chosen_logps)
+        if reference_rejected_logps is None:
+            reference_rejected_logps = torch.zeros_like(policy_rejected_logps)
+
+        def _pred(pol_logps, ref_logps, mask):
+            if not isinstance(pol_logps, torch.Tensor) or pol_logps.numel() == 0:
+                return torch.empty(0, device=device, dtype=dtype)
+            lengths = mask.sum(-1).clamp(min=1.0)
+            seq_log_ratio = (pol_logps - ref_logps).sum(-1)
+            return beta * (seq_log_ratio / lengths)
+
+        chosen_pred = _pred(policy_chosen_logps, reference_chosen_logps, chosen_mask)
+        rejected_pred = _pred(policy_rejected_logps, reference_rejected_logps, rejected_mask)
+
+        values = torch.as_tensor(batch["value"], device=device, dtype=dtype)
+
+        if "reward" in batch:
+            rewards = torch.as_tensor(batch["reward"], device=device, dtype=dtype)
+        else:
+            rewards = torch.tensor(
+                [1.0 if s == "chosen" else 0.0 for s in status],
+                device=device,
+                dtype=dtype,
+            )
+
+        targets = rewards - values
+        chosen_target = targets[chosen_idx] if len(chosen_idx) > 0 else torch.empty(0, device=device, dtype=dtype)
+        rejected_target = targets[rejected_idx] if len(rejected_idx) > 0 else torch.empty(0, device=device, dtype=dtype)
+
+        chosen_losses = (chosen_pred - chosen_target).pow(2)
+        rejected_losses = (rejected_pred - rejected_target).pow(2)
+        losses = torch.cat([chosen_losses, rejected_losses], dim=0)
+
+        return losses, chosen_pred.detach(), rejected_pred.detach()
+
+
 class OffRLTrainer(BasicTrainer):
 
     use_reference_model = False
