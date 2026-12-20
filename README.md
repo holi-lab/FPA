@@ -29,8 +29,7 @@ Scripts use `contextualai-fpa/.venv` when it exists.
 
 ## Data
 
-Training data is feedback on the model's own samples. The questions are the MATH training set,
-downloaded from the Hugging Face Hub; no data file is needed to start.
+Training data is feedback on the model's own samples, using MATH training set.
 
 ```bash
 cd contextualai-fpa
