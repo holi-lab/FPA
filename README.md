@@ -186,9 +186,9 @@ The best result in each model block is in bold.
 | A\*-PO | 77.22 | 43.82 | **21.55** | 33.18 | 13.44 | 16.15 | 2.12 | 29.64 |
 | Off-RL | 78.75 | 43.75 | 21.13 | 33.90 | 13.72 | 14.14 | 2.29 | 29.67 |
 | **w/ FPA** | **80.54** | **46.02** | 20.70 | **34.16** | **14.13** | **18.37** | 2.08 | **30.86** |
+
 See the [paper](https://arxiv.org/abs/2509.19893) for the full results, including the code-generation benchmarks.
 </details>
-
 
 ## Citation
 
